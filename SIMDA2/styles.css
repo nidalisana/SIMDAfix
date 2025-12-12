@@ -1,0 +1,714 @@
+/* Gaya Umum */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f2f5;
+    overflow-x: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 300px;
+    height: 100vh;
+    background-color: #F9CF52; /* Warna kuning cerah */
+    position: fixed;
+    top: 0;
+    left: 0;
+    transition: all 0.3s ease;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    overflow-y: auto;
+}
+
+.sidebar h6 {
+    color: #333;
+    padding: 5px 5px;
+    font-size: 14px;
+    font-weight: bold;
+    margin: 5px 0;
+    text-align: center;
+    line-height: 1.4;
+    margin-top: 10px;
+}
+
+
+
+.divider {
+    height: 3px;
+    background-color: #000000;
+    margin: 5px 10px;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    font-size: 15px;
+    font-weight: bold;
+    margin-left: 8px;
+}
+
+.sidebar a {
+    padding: 15px 10px;
+    text-decoration: none;
+    color: #333;
+    display: flex;
+    align-items: center;
+    transition: background-color 0.2s;
+}
+
+.sidebar a i {
+    margin-right: 10px;
+    width: 20px;
+    text-align: center;
+}
+
+.sidebar a:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.sidebar a.active {
+    background-color: rgba(0, 0, 0, 0.1);
+    font-weight: bold;
+}
+
+.logout {
+    margin-top: auto;
+    margin-left: 8px;
+    margin-bottom: 4px;
+    color: #fe0000;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.sidebar.hide {
+    left: -300px;
+}
+
+/* Toggle Button */
+.toggle-btn {
+    position: fixed;
+    left: 310px;
+    top: 10px;
+    z-index: 200;
+    background-color: #F9CF52;
+    border: none;
+    border-radius: 4px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: left 0.3s ease;
+}
+.sidebar.hide + .toggle-btn {
+    left: 30px;
+}
+
+/* Content Area */
+.content {
+    margin-left: 350px;
+    margin-right: 50px;
+    padding: 15px;
+    transition: margin-left 0.3s ease;
+    min-height: 100vh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+.content.expanded {
+    margin-left: 50px;
+    margin-right: 50px;
+    margin-bottom: 100px;
+}
+
+.header {
+    display: flex;
+    flex-direction: column; /* Membuat logo di atas, judul di bawah */
+    align-items: center; /* Pusatkan secara horizontal */
+    text-align: center;
+    margin-bottom: 20px;
+}
+.logo-container img {
+    height: 100px;
+    width: auto;
+    margin-bottom: 10px; /* Jarak antara logo dan judul */
+}
+.header h2 {
+    margin: 0;
+    color: #333;
+    font-size: 30px;
+}
+
+.header img {
+    height: 100px;
+    width: auto;
+    display: block;
+    flex-direction: column;
+}
+
+.header h2 {
+    display: flex;
+    grid-template-rows: auto auto; /* Dua baris: Logo & Judul */
+    margin: center;
+    flex-direction: column;
+    align-items: center; /* Tengah secara horizontal */
+    text-align: center; /* Tengah untuk teks */
+    color: #333;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+/* Search Container */
+.search-container {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    margin: 0 auto;
+    width: 100%;
+    max-width: 100%;
+    position: relative;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+#searchInput {
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    width: 100%;
+    margin-bottom: 15px;
+    font-size: 20px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: 10px center;
+    background-size: 16px;
+    padding-left: 35px;
+}
+
+.school-list {
+    max-height: 490px;
+    overflow-y: auto;
+    border: 1px solid #eee;
+    border-radius: 5px;
+    flex-grow: 1;
+    font-size: 20px;
+}
+
+.school-list a {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+    transition: background-color 0.2s;
+    display: block;
+    text-decoration: none;
+    color: #333;
+}
+
+.school-list a:hover {
+    background-color: #f8f9fa;
+}
+
+.school-list a:last-child {
+    border-bottom: none;
+}
+
+/* Scrollbar styling */
+.school-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.school-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.school-list::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 4px;
+}
+
+.school-list::-webkit-scrollbar-thumb:hover {
+    background: #aaa;
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+    .sidebar {
+        left: -220px;
+    }
+    
+    .content {
+        margin-left: 0;
+    }
+    
+    .toggle-btn {
+        left: 15px;
+    }
+    
+    .sidebar.show {
+        left: 0;
+    }
+    
+    .search-container {
+        padding: 15px;
+    }
+}
+
+/*Toggle Button */
+.kepsek-page .toggle-btn {
+    position: fixed;
+    left: 310px;
+    top: 10px;
+    z-index: 200;
+    background-color: #F9CF52;
+    border: none;
+    border-radius: 4px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: left 0.3s ease;
+}
+
+/* Styles khusus untuk halaman Data Kepala Sekolah */
+.kepsek-page .body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f2f5;
+    overflow-x: hidden;
+}
+
+.kepsek-page .content {
+    margin-left: 300px;
+    margin-right: 30px;
+    padding: 20px;
+    transition: margin-left 0.3s ease;
+    min-height: 100vh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    /* Ukuran baru saat sidebar hidden */
+}
+.kepsek-page .sidebar.hide + .content,
+.kepsek-page .content.expanded {
+    margin-left: 30px;
+    width: calc(100% - 60px); /* Ukuran baru saat sidebar hidden */
+}
+
+.kepsek-page .header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.kepsek-page .header img {
+    height: 100px;
+    width: auto;
+}
+
+.kepsek-page .page-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+}
+
+.kepsek-page .btn-primary {
+    background-color: #007bff;
+    border: none;
+}
+.kepsek-page .btn-primary:hover {
+    background-color: #0056b3;
+}
+
+.kepsek-page .btn-warning {
+    background-color: #FFC107;
+    color: black;
+    border: none;
+}
+.kepsek-page .btn-warning:hover {
+    background-color: #e0a800;
+}
+
+.kepsek-page .btn-danger {
+    background-color: #dc3545;
+    border: none;
+}
+.kepsek-page .btn-danger:hover {
+    background-color: #c82333;
+}
+
+.kepsek-page table {
+    width: 100%;
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.kepsek-page .table th {
+    background-color: #FFC107;
+    color: black;
+    text-align: center;
+}
+
+.kepsek-page .table td {
+    vertical-align: middle;
+}
+
+.kepsek-page #searchInput {
+    background-image: none !important;
+    border-radius: 8px;
+    padding: 8px;
+}
+
+.kepsek-page .modal-content {
+    border-radius: 10px;
+}
+
+.kepsek-page .modal-header {
+    background-color: #007bff;
+    color: white;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.kepsek-page .modal-footer .btn {
+    border-radius: 5px;
+}
+
+
+@media (max-width: 768px) {
+    .kepsek-page .sidebar {
+        left: -270px;
+    }
+    
+    .kepsek-page .content {
+        margin-left: 0;
+        width: 100%;
+    }
+    
+    .kepsek-page .toggle-btn {
+        left: 15px;
+    }
+    
+    .kepsek-page .sidebar.show {
+        left: 0;
+    }
+    
+}
+/* Add this to the end of your styles.css file */
+
+/* Fix for kepala sekolah page content when sidebar is hidden */
+/* Detail Sekolah Page Styles */
+.detail-sekolah-page {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f2f5;
+    overflow-x: hidden;
+}
+.detail-sekolah-page .toggle-btn {
+    position: fixed;
+    left: 310px;
+    top: 10px;
+    z-index: 200;
+    background-color: #F9CF52;
+    border: none;
+    border-radius: 4px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: left 0.3s ease;
+}
+.detail-sekolah-page .sidebar.hide + .content,
+.detail-sekolah-page .content.expanded {
+    margin-left: 300px;
+    width: calc(100% - 60px); /* Ukuran baru saat sidebar hidden */
+}
+
+.detail-sekolah-page .content {
+    margin-left: 350px;
+    margin-right: 30px;
+    padding: 20px;
+    transition: margin-left 0.3s ease;
+    min-height: 100vh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;}
+    /* Ukuran baru saat sidebar hidden */
+
+/*.detail-sekolah-page .container {
+    margin-left: 350px;
+    margin-right: 0px;
+    padding: 20px;
+    transition: margin-left 0.3s ease;
+    min-height: 100vh;
+    text-align: center;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    max-width: flex; /* Opsional: lebar maksimum container */
+
+
+.detail-sekolah-page .sidebar.hide + .content,
+.detail-sekolah-page .content.expanded {
+    margin-left: 3000px;
+    width: calc(100% - 60px);} /* Ukuran baru saat sidebar hidden */
+    .detail-sekolah-page .sidebar.hide + .toggle-btn {
+        left: 60px;
+    }
+
+/*.detail-sekolah-page .sidebar.hide ~ .content {
+    margin-left: 50px;
+    margin-right: 50px;
+    max-width: 1px; /* Opsional: lebar maksimum container */
+
+
+.detail-sekolah-page h1 {
+    color: #333;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    margin-top: 20px;
+    text-align: left;
+}
+
+.detail-sekolah-page h4 {
+    color: #555;
+    font-size: 18px;
+    margin-bottom: 5px;
+    font-weight: normal;
+    text-align: left;
+}
+
+.detail-sekolah-page .table {
+    width: 100%;
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    margin-right: 20px;
+}
+
+.detail-sekolah-page .table-warning {
+    background-color: #F9CF52 !important;
+}
+
+.detail-sekolah-page .table th {
+    background-color: #F9CF52;
+    color: #333;
+    text-align: center;
+    font-weight: bold;
+    padding: 12px;
+    border-color: #e0bb45;
+}
+
+.detail-sekolah-page .table td {
+    vertical-align: middle;
+    padding: 10px;
+    border-color: #eee;
+}
+
+.detail-sekolah-page .table tr:hover {
+    background-color: #f8f9fa;
+}
+
+.detail-sekolah-page .toggle-btn {
+    position: fixed;
+    left: 310px;
+    top: 10px;
+    z-index: 200;
+    background-color: #F9CF52;
+    border: none;
+    border-radius: 4px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: left 0.3s ease;
+}
+
+
+.detail-sekolah-page .header img {
+    height: 100px;
+    width: auto;
+}
+.detail-sekolah-page .text-success {
+    color: #28a745 !important;
+    font-weight: bold;
+}
+
+.detail-sekolah-page .text-warning {
+    color: #ffc107 !important;
+    font-weight: bold;
+}
+
+.detail-sekolah-page .text-danger {
+    color: #dc3545 !important;
+    font-weight: bold;
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+    .detail-sekolah-page .sidebar {
+        left: -300px;
+    }
+    
+    .detail-sekolah-page .container {
+        margin-left: 0;
+        margin-right: 0;
+        width: 100%;
+        padding: 15px;
+    }
+    
+    .detail-sekolah-page .toggle-btn {
+        left: 15px;
+    }
+    
+    .detail-sekolah-page .sidebar.show {
+        left: 0;
+    }
+    
+    .detail-sekolah-page h1 {
+        font-size: 24px;
+    }
+    
+    .detail-sekolah-page h4 {
+        font-size: 16px;
+    }
+    
+    .detail-sekolah-page .table {
+        font-size: 14px;
+    }
+}
+
+/* Fix for content when sidebar is hidden */
+
+
+.laporan .sidebar.hide + .container {
+    margin-left: 30px;
+    margin-right: 0px;
+    max-width: 1600px; /* Opsional: lebar maksimum container */
+    
+}
+/* styles-laporan.css */
+.laporan {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f2f5;
+    overflow-x: hidden;
+}
+.laporan .sidebar.hide + .toggle-btn {
+    left: 60px;
+}
+.laporan .sidebar.hide ~ .container {
+    margin-left: 50px;
+    margin-right: 50px;
+    max-width: 1600px; /* Opsional: lebar maksimum container */}
+.laporan .toggle-btn {
+    position: fixed;
+    left: 310px;
+    top: 10px;
+    z-index: 200;
+    background-color: #F9CF52;
+    border: none;
+    border-radius: 4px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: left 0.3s ease;}
+
+.laporan .container {
+    width: 100%;
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+.laporan .title {
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.laporan .table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.laporan .table th, 
+.laporan .table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+.laporan .table th {
+    background-color:#F9CF52; /* Warna kuning cerah */
+    color: black;
+    font-weight: bold;
+}
+
+.laporan .status {
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+.laporan .status.available {
+    color: green;
+}
+
+.laporan .status.full {
+    color: orange;
+}
+
+.laporan .status.over {
+    color: red;
+}
+
+.laporan .button {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    text-align: center;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.laporan .button:hover {
+    background-color: #218838;
+}

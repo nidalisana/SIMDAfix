@@ -1,0 +1,7 @@
+Array
+(
+    [school_name] => SD NEGERI VIDYA QASANA
+    [total_students] => 309
+    [status] => Available
+    [class_data] => [{"kelas":"1A","jumlah":34},{"kelas":"1B","jumlah":29},{"kelas":"1C","jumlah":26},{"kelas":"2A","jumlah":12},{"kelas":"2B","jumlah":10},{"kelas":"2C","jumlah":12},{"kelas":"3A","jumlah":13},{"kelas":"3B","jumlah":16},{"kelas":"3C","jumlah":17},{"kelas":"4A","jumlah":17},{"kelas":"4B","jumlah":12},{"kelas":"4C","jumlah":15},{"kelas":"5A","jumlah":19},{"kelas":"5B","jumlah":12},{"kelas":"5C","jumlah":10},{"kelas":"6A","jumlah":17},{"kelas":"6B","jumlah":19},{"kelas":"6C","jumlah":19}]
+)
